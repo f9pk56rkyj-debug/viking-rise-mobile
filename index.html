@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="Мобильный помощник для учёта аккаунтов и задач Viking Rise">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Viking Rise Bot Mobile</title>
+<style>
+:root{color-scheme:dark;--bg:#101713;--panel:#1b2821;--panel2:#24352b;--text:#edf4ed;--muted:#a9b8ad;--accent:#9ac27a;--line:#35473b;--red:#e18b7d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:850px;margin:auto}
+header{padding:22px 4px 14px}h1{font-size:23px;margin:0 0 6px}h2{font-size:19px}p{color:var(--muted);margin:0;line-height:1.4}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:12px 0}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:22px}.stat span,.small{font-size:12px;color:var(--muted)}nav{display:flex;gap:8px;overflow:auto;margin:14px 0}nav button{white-space:nowrap}.btn,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:11px;padding:10px 13px;font:inherit;cursor:pointer}.btn.primary{background:var(--accent);color:#172116;border-color:var(--accent);font-weight:700}.btn.danger{color:var(--red)}.active{outline:2px solid var(--accent)}.section{display:none}.section.show{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.account{margin:9px 0}.account h3{margin:0;font-size:16px}.tag{font-size:11px;color:var(--accent);border:1px solid var(--line);padding:4px 7px;border-radius:99px}.tasks{display:grid;gap:8px;margin-top:10px}.task{display:flex;gap:9px;align-items:center;background:#152019;border-radius:10px;padding:10px}.task input{width:18px;height:18px;accent-color:var(--accent)}input,select,textarea{width:100%;;padding:11px;background:#111b15;border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;margin:5px 0 12px}label{font-size:13px;color:var(--muted)}.bar{height:7px;background:#101713;border-radius:9px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--accent);width:0}.hidden{display:none!important}.notice{background:#2a3020;border:1px solid #596342;border-radius:12px;padding:12px;color:#dce9c9;font-size:13px;line-height:1.4;margin:12px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1}.empty{text-align:center;padding:25px;color:var(--muted)}.taskmeta{font-size:11px;color:var(--muted);margin-left:auto}.install{display:none;margin:8px 0}.install.show{display:block}.foot{font-size:11px;color:var(--muted);text-align:center;padding:22px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><div><h1>⚔️ Viking Rise Bot</h1><p>Мобильный помощник · PWA версия 1.0</p></div><button id="installBtn" class="install">Установить</button></div>
+</header>
+<div class="notice">Это помощник для учёта ферм и игровых задач. Он не подключается к серверам Viking Rise и не выполняет автоматические нажатия в игре.</div>
+<div class="stats"><div class="stat"><b id="total">20</b><span>Аккаунтов</span></div><div class="stat"><b id="done">0</b><span>Выполнено</span></div><div class="stat"><b id="pending">80</b><span>Осталось</span></div></div>
+<nav><button class="active" data-tab="accounts">Аккаунты</button><button data-tab="tasks">Задачи</button><button data-tab="timers">Таймеры</button><button data-tab="backup">Данные</button></nav>
+<main>
+<section id="accounts" class="section show"><div class="row"><h2>Мои аккаунты</h2><button id="addAccount">＋ Добавить</button></div><div id="accountList"></div></section>
+<section id="tasks" class="section"><h2>Очередь задач</h2><label>Аккаунт</label><select id="filter"></select><div id="taskList"></div></section>
+<section id="timers" class="section"><h2>Таймеры</h2><div class="card"><label>Аккаунт</label><select id="timerAccount"></select><label>Название таймера</label><input id="timerName" placeholder="Например, завершение строительства"><label>Длительность</label><div class="row"><input id="timerHours" type="number" min="0" max="999" placeholder="Часы"><input id="timerMinutes" type="number" min="0" max="59" placeholder="Минуты"></div><button class="btn primary" id="addTimer">Запустить таймер</button></div><div id="timerList"></div><p class="small">Таймеры отсчитываются по времени устройства. Для уведомлений разрешите их в браузере, если поддерживается.</p></section>
+<section id="backup" class="section"><h2>Данные и резервная копия</h2><div class="notice">Данные хранятся в браузере этого устройства. Экспортируйте резервную копию перед очисткой данных сайта или сменой браузера.</div><div class="actions"><button class="btn primary" id="export">Экспорт JSON</button><button id="importBtn">Импорт JSON</button><input id="importFile" type="file" accept="application/json" class="hidden"></div><hr style="border-color:var(--line);margin:20px 0"><button class="btn danger" id="reset">Сбросить данные</button><p class="small" style="margin-top:12px">Версия приложения: 1.0 · Локальное хранение</p></section>
+</main>
+<div class="foot">Viking Rise Bot Mobile · независимый помощник, не связанный с разработчиком игры</div>
+<script>
+const kinds=["Ресурсы","Строительство","Исследования","Охота на монстров"];
+const fresh=()=>({accounts:Array.from({length:20},(_,i)=>({id:i+1,name:i===0?"Основной аккаунт":`Ферма ${i}`,kingdom:"",enabled:true,tasks:kinds.map((title,j)=>({id:`${i+1}-${j}`,title,done:false} ))})),timers:[]});
+let data;try{data=JSON.parse(localStorage.getItem("vrbm_v1"))}catch(e){}if(!data||!Array.isArray(data.accounts))data=fresh();if(!Array.isArray(data.timers))data.timers=[];
+const $=id=>document.getElementById(id);const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){localStorage.setItem("vrbm_v1",JSON.stringify(data));render()}
+function render(){let all=data.accounts.flatMap(a=>a.tasks),done=all.filter(t=>t.done).length;$("total").textContent=data.accounts.length;$("done").textContent=done;$("pending").textContent=all.length-done;
+$("accountList").innerHTML=data.accounts.map(a=>{let n=a.tasks.filter(t=>t.done).length,p=Math.round(n/Math.max(a.tasks.length,1)*100);return `<article class="card account"><div class="row"><div><h3>${esc(a.name)}</h3><span class="small">${a.id===1?"Главный аккаунт":"Аккаунт "+a.id} · ${esc(a.kingdom||"Королевство не указано")}</span></div><span class="tag">${a.enabled?"Активен":"Пауза"}</span></div><div class="bar"><i style="width:${p}%"></i></div><p class="small" style="margin-top:6px">${n}/${a.tasks.length} задач</p><div class="actions" style="margin-top:10px"><button onclick="editAccount(${a.id})">Изменить</button><button onclick="toggleAccount(${a.id})">${a.enabled?"Пауза":"Включить"}</button><button onclick="toTasks(${a.id})">Задачи</button></div></article>`}).join("");
+const opts=data.accounts.map(a=>`<option value="${a.id}">${esc(a.name)}</option>`).join("");let old=$("filter").value;$("filter").innerHTML='<option value="all">Все аккаунты</option>'+opts;if([...$("filter").options].some(o=>o.value===old))$("filter").value=old;$("timerAccount").innerHTML=opts;renderTasks();renderTimers()}
+function renderTasks(){let v=$("filter").value,arr=data.accounts.filter(a=>v==="all"||String(a.id)===v);$("taskList").innerHTML=arr.map(a=>`<div class="card account"><b>${esc(a.name)}</b><div class="tasks">${a.tasks.map(t=>`<label class="task"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${a.id},'${t.id}')"><span>${esc(t.title)}</span></label>`).join("")}</div></div>`).join("")}
+function renderTimers(){$("timerList").innerHTML=data.timers.map(t=>{let left=t.end-Date.now();return `<div class="card account"><div class="row"><b>${esc(t.name)}</b><span class="tag">${esc(t.accountName)}</span></div><p class="small" data-timer="${t.id}">${left>0?format(left):"Время вышло"}</p><button onclick="removeTimer('${t.id}')">Удалить</button></div>`}).join("")||'<div class="empty">Пока нет таймеров</div>'}
+function format(ms){let s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;return `${h}ч ${m}м ${sec}с`}
+window.toggleTask=(id,tid)=>{let t=data.accounts.find(a=>a.id===id).tasks.find(t=>t.id===tid);t.done=!t.done;save()};
+window.toggleAccount=id=>{let a=data.accounts.find(a=>a.id===id);a.enabled=!a.enabled;save()};
+window.editAccount=id=>{let a=data.accounts.find(a=>a.id===id),n=prompt("Название аккаунта",a.name);if(n===null)return;if(!n.trim())return alert("Название не может быть пустым");a.name=n.trim();let k=prompt("Королевство",a.kingdom);if(k!==null)a.kingdom=k.trim();save()};
+window.toTasks=id=>{document.querySelector('[data-tab="tasks"]').click();$("filter").value=String(id);renderTasks()};
+window.removeTimer=id=>{data.timers=data.timers.filter(t=>t.id!==id);save()};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.querySelectorAll(".section").forEach(x=>x.classList.remove("show"));$(b.dataset.tab).classList.add("show")});
+$("filter").onchange=renderTasks;
+$("addAccount").onclick=()=>{if(data.accounts.length>=20)return alert("Лимит этой версии: 20 аккаунтов");let id=Math.max(0,...data.accounts.map(a=>a.id))+1,n=prompt("Название аккаунта",`Ферма ${id}`);if(!n||!n.trim())return;data.accounts.push({id,name:n.trim(),kingdom:"",enabled:true,tasks:kinds.map((title,j)=>({id:`${id}-${j}`,title,done:false}))});save()};
+$("addTimer").onclick=()=>{let h=Math.max(0,Number($("timerHours").value)||0),m=Math.max(0,Number($("timerMinutes").value)||0),name=$("timerName").value.trim()||"Игровая задача",id=Number($("timerAccount").value),a=data.accounts.find(x=>x.id===id),duration=(h*60+m)*60000;if(!duration)return alert("Укажи длительность таймера");data.timers.push({id:String(Date.now()),name,accountName:a?.name||"Аккаунт",end:Date.now()+duration});save();$("timerName").value="";$("timerHours").value="";$("timerMinutes").value=""};
+$("export").onclick=()=>{let u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=u;a.download="viking-rise-backup.json";a.click();URL.revokeObjectURL(u)};
+$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=async e=>{try{let x=JSON.parse(await e.target.files[0].text());if(!Array.isArray(x.accounts))throw 0;data=x;if(!Array.isArray(data.timers))data.timers=[];save();alert("Данные восстановлены")}catch(_){alert("Файл резервной копии не распознан")}e.target.value=""};
+$("reset").onclick=()=>{if(confirm("Сбросить все данные?")){data=fresh();save()}};
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+let deferred;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("installBtn").classList.add("show")});$("installBtn").onclick=async()=>{if(deferred){deferred.prompt();deferred=null}};
+render();setInterval(()=>{document.querySelectorAll("[data-timer]").forEach(el=>{let t=data.timers.find(x=>x.id===el.dataset.timer);if(t){let left=t.end-Date.now();el.textContent=left>0?format(left):"Время вышло"}})},1000);
+</script>
+</body></html>

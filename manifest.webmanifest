@@ -1,0 +1,18 @@
+{
+  "name": "Viking Rise Bot Mobile",
+  "short_name": "Viking Rise",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101713",
+  "theme_color": "#17251f",
+  "description": "Мобильный помощник для учёта аккаунтов и задач Viking Rise",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
